@@ -1,0 +1,27 @@
+metric	value	source
+arrays_hashed	1228	cel_md5.tsv rows (decompressed CEL content, all arrays of the 7 series)
+hash_identical_pairs_GSE12251_GSE23597	23	identity_duplicates.tsv, route md5
+hash_identical_pairs_GSE14580_GSE16879	30	identity_duplicates.tsv, route md5
+hash_pairs_sharing_gsm_accession	30	identity_duplicates.tsv, route md5
+expression_pairs_r_above_0_995	53	identity_duplicates.tsv, route expression_r
+expression_pairs_equal_to_hash_pairs	1	1 = the two routes found the same pairs
+panel_genes	33	barcode_genes.tsv rows (stability >= 0.7 in both series)
+panel_threshold_r	0.673	barcode_summary.txt: different-person r, 99th percentile (max of the two series)
+panel_queries	23	barcode_cross.tsv rows (GSE73661 infliximab week-0 arrays)
+panel_called_shared	21	mutual best, sex-concordant and r above the threshold
+panel_mutual_best	22	barcode_cross.tsv
+panel_labels_agree	22	barcode_cross.tsv (healing labels in both series)
+panel_label_chance_agreement	0.551	barcode_summary.txt
+panel_label_agreement_p_binomial	2.17e-05	barcode_summary.txt
+panel_label_agreement_p_exact_one_to_one	1.224e-05	barcode_checks_summary.txt
+panel_post_treatment_rematch	22	barcode_post.tsv
+panel_best_match_is_uc_among_all_ibd	23	barcode_ifx_all.tsv
+panel_disjoint_called_shared	18	barcode_disjoint.tsv (panel chosen on other donors)
+panel_disjoint_same_best_match	23	barcode_disjoint.tsv
+negative_check_queries_above_threshold	12	barcode_vdz_confirm.tsv rows
+negative_check_null_best_of_n_p95	0.826	barcode_vdz_confirm.tsv
+negative_check_target_is_crohns	7	barcode_vdz_confirm.tsv (GEMINI enrolled UC only)
+negative_check_above_null_p95	2	barcode_vdz_confirm.tsv
+negative_check_post_array_rematch	5	barcode_vdz_confirm.tsv (not used to call overlap: a look-alike re-matches too)
+panel_split_half_reidentified_GSE16879	26 of 30	barcode_validation.tsv
+panel_split_half_reidentified_GSE73661	27 of 34	barcode_validation.tsv

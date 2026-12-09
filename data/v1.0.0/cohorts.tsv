@@ -1,0 +1,8 @@
+series	platform	arrays_in_series	trial	role	week0_arrays_in_atlas	primary_patients	views	note
+GSE23597	GPL570	113	ACT1	independent cohort	44	44	ACT1_IFX;ACT1_PBO;ACT1_IFXxPBO;ACT1_IFX_heal	Infliximab and placebo arms; week-0 biopsies analysed.
+GSE92415	GPL13158	183	PURSUIT	independent cohort	87	87	PURSUIT_GLM;PURSUIT_PBO;PURSUIT_GLMxPBO	Golimumab and placebo arms; week-0 biopsies analysed.
+GSE16879	GPL570	133	Leuven (open label)	independent cohort	61	24	LEUVEN_IFX;LEUVEN_CDc_IFX;LEUVEN_CDi_IFX	Infliximab; UC in the primary set, Crohn's disease as sensitivity views.
+GSE73661	GPL6244	178	GEMINI I and long-term study; Leuven re-profiling	independent cohort (vedolizumab arm) + re-profiled patients (infliximab arm)	67	40	GEMINI_VDZ;LEUVEN_IFX_HuGene	Vedolizumab arm analysed; the 23 infliximab patients best-match 23 of GSE16879's 24 UC patients on the person-stable gene panel (21 confirmed, 2 candidates below threshold), re-profiled on HuGene 1.0 ST; GEMINI placebo (3) has no response label in GEO.
+GSE206285	GPL13158	568	UNIFI	independent cohort	550	550	UNIFI_UST;UNIFI_PBO;UNIFI_USTxPBO;UNIFI_UST_heal;UNIFI_PBO_heal;UNIFI_USTxPBO_heal	Ustekinumab and placebo arms; week-0 biopsies analysed.
+GSE12251	GPL570	23	ACT1 (subset)	not independent: subset of GSE23597	0	0		All 23 arrays are byte-identical to GSE23597 week-0 arrays under different GSM accessions (first reported by Sakaram et al. 2021); its healing label is used as an alternative end point for ACT1.
+GSE14580	GPL570	30	Leuven (subset)	not independent: subset of GSE16879	0	0		Its 30 GSM records are GSE16879 records (same accessions, byte-identical files; first reported by Sakaram et al. 2021).

@@ -1,0 +1,27 @@
+adjust	comparison	view_a	view_b	genes	spearman_r	genes_p05_in_a	sign_agreement_in_b
+none	same patients, other platform	LEUVEN_IFX	LEUVEN_IFX_HuGene	17168	0.652	2545	0.941
+none	same patients, other end point	ACT1_IFX	ACT1_IFX_heal	17168	0.81	3349	0.994
+none	same patients, other end point	UNIFI_UST	UNIFI_UST_heal	17168	0.947	5377	1.0
+none	same patients, other end point	UNIFI_PBO	UNIFI_PBO_heal	17168	0.813	2694	0.985
+none	same patients, other end point	UNIFI_USTxPBO	UNIFI_USTxPBO_heal	17168	0.706	940	0.983
+none	independent anti-TNF cohorts	ACT1_IFX	PURSUIT_GLM	17168	0.259	3349	0.688
+none	independent anti-TNF cohorts	ACT1_IFX	LEUVEN_IFX	17168	0.256	3349	0.709
+none	independent anti-TNF cohorts	PURSUIT_GLM	LEUVEN_IFX	17168	0.405	725	0.839
+none	different drug classes	POOL_antiTNF	UNIFI_UST	17168	0.655	2561	0.972
+none	different drug classes	POOL_antiTNF	GEMINI_VDZ	17168	0.57	2561	0.936
+none	different drug classes	UNIFI_UST	GEMINI_VDZ	17168	0.559	5377	0.861
+none	drug vs placebo arm	POOL_antiTNF	POOL_PBO	17168	0.473	2561	0.922
+none	drug vs placebo arm	UNIFI_UST	UNIFI_PBO	17168	0.511	5377	0.873
+infl	same patients, other platform	LEUVEN_IFX	LEUVEN_IFX_HuGene	17168	0.579	1114	0.905
+infl	same patients, other end point	ACT1_IFX	ACT1_IFX_heal	17168	0.402	1362	0.857
+infl	same patients, other end point	UNIFI_UST	UNIFI_UST_heal	17168	0.746	571	0.998
+infl	same patients, other end point	UNIFI_PBO	UNIFI_PBO_heal	17168	0.726	1800	0.972
+infl	same patients, other end point	UNIFI_USTxPBO	UNIFI_USTxPBO_heal	17168	0.716	902	0.982
+infl	independent anti-TNF cohorts	ACT1_IFX	PURSUIT_GLM	17168	-0.024	1362	0.463
+infl	independent anti-TNF cohorts	ACT1_IFX	LEUVEN_IFX	17168	-0.291	1362	0.28
+infl	independent anti-TNF cohorts	PURSUIT_GLM	LEUVEN_IFX	17168	0.115	297	0.532
+infl	different drug classes	POOL_antiTNF	UNIFI_UST	17168	-0.072	272	0.426
+infl	different drug classes	POOL_antiTNF	GEMINI_VDZ	17168	0.03	272	0.603
+infl	different drug classes	UNIFI_UST	GEMINI_VDZ	17168	0.066	571	0.608
+infl	drug vs placebo arm	POOL_antiTNF	POOL_PBO	17168	-0.155	272	0.379
+infl	drug vs placebo arm	UNIFI_UST	UNIFI_PBO	17168	0.244	571	0.758

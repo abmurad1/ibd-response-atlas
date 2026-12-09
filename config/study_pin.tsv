@@ -1,0 +1,5 @@
+key	value
+study_repository	the companion study's repository (Abdullah Bin Murad; deposited on Zenodo by the author)
+study_commit	a0798b4eb5544ec673f3678661ba599a2faf4309
+study_tags	freeze-1 (analysis plan); freeze-2 (CellGemma addendum)
+note	Tracked inputs must equal this commit; untracked inputs (data/derived, data/expr) are pinned by SHA-256 in config/inputs_sha256.tsv

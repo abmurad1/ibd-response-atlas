@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use the IBD Response Atlas, please cite the version you used, the companion study, and the original GEO series."
+title: "IBD Response Atlas: gene and signature associations with response to biologic therapy in ulcerative colitis, adjusted for inflammation, with placebo-arm interactions"
+type: software
+version: "1.0.0"
+date-released: "2026-12-08"
+doi: "10.5281/zenodo.24989372"
+license: MIT
+repository-code: "https://github.com/abmurad1/ibd-response-atlas"
+url: "https://abmurad1.github.io/ibd-response-atlas/"
+authors:
+  - given-names: "Abdullah Bin"
+    family-names: "Murad"
+    orcid: "https://orcid.org/0009-0000-0981-4519"
+    affiliation: "Department of Chemical Engineering, Northeastern University, Boston, MA, USA"
+keywords:
+  - inflammatory bowel disease
+  - ulcerative colitis
+  - biologic therapy
+  - treatment response
+  - transcriptomics
+  - placebo-controlled trials
+  - data reuse
+references:
+  - type: unpublished
+    title: "Cytokine-program composition and drug-class-specific response to biologic therapy in ulcerative colitis: a prespecified multicohort analysis"
+    authors:
+      - given-names: "Abdullah Bin"
+        family-names: "Murad"
+        orcid: "https://orcid.org/0009-0000-0981-4519"
+    notes: "Manuscript submitted"
+  - type: software
+    title: "Cytokine-program composition and drug-class-specific response to biologic therapy in ulcerative colitis: analysis code, frozen plans and results"
+    authors:
+      - given-names: "Abdullah Bin"
+        family-names: "Murad"
+        orcid: "https://orcid.org/0009-0000-0981-4519"
+    doi: "10.5281/zenodo.24964172"

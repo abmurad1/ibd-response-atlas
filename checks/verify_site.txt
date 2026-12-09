@@ -1,0 +1,17 @@
+PASS  gene index = genes of the data layer: 17168 genes
+PASS  every gene has a shard record
+PASS  gene rows equal the data layer (est, CI, p, q, flag): 721056 rows, 0 differ
+PASS  correlations with the inflammation score equal the data layer: 137344 values, 0 differ
+PASS  genome-wide files equal the data layer: 28 files, 0 values differ
+PASS  signature rows equal the data layer at full precision: 42 signatures
+PASS  views.json equals views.tsv
+PASS  resource.json equals results/resource/*.tsv: 9 tables
+PASS  signature flags (pooled rows: worst component) equal the data layer
+PASS  cohorts.json equals cohorts.tsv
+PASS  identity.json equals identity/*.tsv
+PASS  meta counts: {"genes": 17168, "signatures": 42, "views": 21, "series": 7, "independent_cohorts": 5, "patients_primary": 745, "patients_crohns": 37, "patients_reprofiled": 23, "fits": 619542}
+PASS  FDR tallies recomputed: 42 views x adjustments
+PASS  MANIFEST.tsv hashes match the files: 58 files
+PASS  manifest.json equals MANIFEST.tsv
+PASS  site/downloads is a byte copy of the data layer: 59 files
+PASS  no unlisted numeric literal in the app source: 66 literals, all method constants or layout

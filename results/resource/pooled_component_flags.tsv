@@ -1,0 +1,7 @@
+adjust	view_id	pooled_rows	component_warning	component_not_converged
+infl	POOL_PBO	17168	20	30
+infl	POOL_antiTNF	17168	36	54
+infl	POOL_antiTNFxPBO	17168	28	27
+none	POOL_PBO	17168	8	14
+none	POOL_antiTNF	17168	2	1
+none	POOL_antiTNFxPBO	17168	9	11

@@ -1,0 +1,13 @@
+query_patient	query_arm	target	target_disease	r_week0	null_best_of_N_p95	post_arrays	post_best_same_target	r_post_max
+22	vdz_vdz4w	CDcNR2	CD	0.833	0.826	2	False	0.74
+61	plac_plac	CDcR4	CD	0.691	0.826	1	True	0.734
+47	vdz_vdz4w	CDcNR5	CD	0.779	0.826	2	False	0.899
+39	vdz_vdz4w	UCNR11	UC	0.688	0.826	2	False	0.525
+77	vdz_vdz4w	CDcR4	CD	0.733	0.826	2	False	0.588
+41	vdz_vdz8w	CDiR4	CD	0.689	0.826	2	True	0.725
+40	vdz_vdz8w	UCR7	UC	0.71	0.826	2	False	0.673
+37	vdz4w	CDcR2	CD	0.678	0.826	2	False	0.615
+44	vdz4w	UCNR8	UC	0.828	0.826	1	True	0.765
+78	vdz4w	CDcR2	CD	0.723	0.826	2	True	0.863
+51	vdz4w	UCR4	UC	0.74	0.826	1	True	0.737
+71	vdz4w	UCNR6	UC	0.696	0.826	2	False	0.614

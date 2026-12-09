@@ -1,0 +1,55 @@
+vendored lib_estimators.R byte-identical to the study's: TRUE
+vendored firth_audit() identical to the study's 08d_fit_audit.R: TRUE
+lib_estimators.R functions identical to the frozen code/08_inference.R: TRUE
+comparisons: 2326 | failed: 0
+by comparison:
+  primary per cohort                                        88 checks, 0 failed, max |diff| 0
+  primary pooled                                            21 checks, 0 failed, max |diff| 0
+  S1_marginal per cohort                                    88 checks, 0 failed, max |diff| 0
+  S1_marginal pooled                                        21 checks, 0 failed, max |diff| 0
+  S2_epi_TA per cohort                                      88 checks, 0 failed, max |diff| 0
+  S2_epi_TA pooled                                          21 checks, 0 failed, max |diff| 0
+  S3_epi_colonocyte per cohort                              88 checks, 0 failed, max |diff| 0
+  S3_epi_colonocyte pooled                                  21 checks, 0 failed, max |diff| 0
+  S4_conditional_TNF per cohort                             88 checks, 0 failed, max |diff| 0
+  S4_conditional_TNF pooled                                 21 checks, 0 failed, max |diff| 0
+  S5 alternative end points                                 16 checks, 0 failed, max |diff| 0
+  S6 Crohn's disease                                        16 checks, 0 failed, max |diff| 0
+  S7 HuGene re-profiling                                     8 checks, 0 failed, max |diff| 0
+  marker_infl per cohort                                    88 checks, 0 failed, max |diff| 0
+  marker_infl pooled                                        21 checks, 0 failed, max |diff| 0
+  marker_OSM_expr per cohort                                88 checks, 0 failed, max |diff| 0
+  marker_OSM_expr pooled                                    21 checks, 0 failed, max |diff| 0
+  marker_GIMATS per cohort                                  88 checks, 0 failed, max |diff| 0
+  marker_GIMATS pooled                                      21 checks, 0 failed, max |diff| 0
+  marker_GIMATS_diff per cohort                             88 checks, 0 failed, max |diff| 0
+  marker_GIMATS_diff pooled                                 21 checks, 0 failed, max |diff| 0
+  marker_IL1_stromal_neutrophil per cohort                  88 checks, 0 failed, max |diff| 0
+  marker_IL1_stromal_neutrophil pooled                      21 checks, 0 failed, max |diff| 0
+  marker_pavlidis_TES per cohort                            88 checks, 0 failed, max |diff| 0
+  marker_pavlidis_TES pooled                                21 checks, 0 failed, max |diff| 0
+  marker_pavlidis_TNF per cohort                            88 checks, 0 failed, max |diff| 0
+  marker_pavlidis_TNF pooled                                21 checks, 0 failed, max |diff| 0
+  marker_pavlidis_IFNG per cohort                           88 checks, 0 failed, max |diff| 0
+  marker_pavlidis_IFNG pooled                               21 checks, 0 failed, max |diff| 0
+  marker_pavlidis_IL13 per cohort                           88 checks, 0 failed, max |diff| 0
+  marker_pavlidis_IL13 pooled                               21 checks, 0 failed, max |diff| 0
+  marker_pavlidis_IL17A per cohort                          88 checks, 0 failed, max |diff| 0
+  marker_pavlidis_IL17A pooled                              21 checks, 0 failed, max |diff| 0
+  marker_pavlidis_IL22 per cohort                           88 checks, 0 failed, max |diff| 0
+  marker_pavlidis_IL22 pooled                               21 checks, 0 failed, max |diff| 0
+  marker_bMIS_published per cohort                          88 checks, 0 failed, max |diff| 0
+  marker_bMIS_published pooled                              21 checks, 0 failed, max |diff| 0
+  gene OSM vs marker_OSM_expr, per cohort                   88 checks, 0 failed, max |diff| 1.2e-05
+  gene OSM vs marker_OSM_expr, pooled                       21 checks, 0 failed, max |diff| 4.6e-06
+  gene OSM vs signature OSM_expr, all views (infl)         147 checks, 0 failed, max |diff| 4.6e-05
+  gene OSM vs signature OSM_expr, all views (none)         147 checks, 0 failed, max |diff| 3.8e-05
+  fit audit, primary                                        11 checks, 0 failed, max |diff| -
+  view sizes (all signatures)                               18 checks, 0 failed, max |diff| -
+  view sizes (all genes)                                     1 checks, 0 failed, max |diff| -
+headline numbers (atlas; the paper prints H1 1.20 (0.79-1.82), H2 0.95 (0.43-2.13), H3a 1.11 (0.58-2.04), H3b 0.82 (0.36-1.80), H3c 0.93 (0.61-1.41)):
+  D_TNF UNIFI_USTxPBO      1.11 (0.58-2.04)
+  D_TNF GEMINI_VDZ         0.82 (0.36-1.80)
+  D_TNF POOL_antiTNF       1.20 (0.79-1.82)
+  D_TNF POOL_antiTNFxPBO   0.95 (0.43-2.13)
+  D_TNF POOL_PBO           0.93 (0.61-1.41)

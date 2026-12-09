@@ -1,0 +1,277 @@
+file	column	type	description
+associations_gene.tsv.gz	gene	string	HGNC symbol
+associations_gene.tsv.gz	adjust	string	infl = model adjusted for the inflammation score; none = unadjusted
+associations_gene.tsv.gz	view_id	string	view_id: an analysis view of views.tsv
+associations_gene.tsv.gz	n	number	Patients in the fit
+associations_gene.tsv.gz	events	number	Responders in the fit
+associations_gene.tsv.gz	est	number	log odds ratio per SD of the gene (within_arm), log ratio of odds ratios (interaction), or pooled log odds ratio (pooled)
+associations_gene.tsv.gz	se	number	Standard error (Wald, from the penalized fit; pooled: inverse-variance)
+associations_gene.tsv.gz	ci_lo	number	Lower 95% limit on the log scale (profile penalized likelihood per cohort; Wald for pooled rows)
+associations_gene.tsv.gz	ci_hi	number	Upper 95% limit on the log scale
+associations_gene.tsv.gz	p	number	Two-sided p (penalized likelihood-ratio per cohort; Wald for pooled rows); 8 significant digits
+associations_gene.tsv.gz	q_bh	number	Benjamini-Hochberg q over the 17,168 genes within the same adjustment and view
+associations_gene.tsv.gz	vif	number	Variance inflation factor of the marker term in the model
+associations_gene.tsv.gz	I2	number	Heterogeneity I2 (pooled rows, percent)
+associations_gene.tsv.gz	k	number	Cohorts pooled
+associations_gene.tsv.gz	component_flag	number	Pooled rows: worst status of the component cohort fits (2 = a component did not converge, 1 = a component raised warnings, 0 = none)
+associations_gene.tsv.gz	n_complete	number	Complete cases used
+associations_gene.tsv.gz	iter	string	logistf iterations (fit/profile)
+associations_gene.tsv.gz	converged	string	All logistf convergence criteria met
+associations_gene.tsv.gz	n_warnings	number	Warnings raised by the fit or its profile-likelihood interval; > 0 marks an interval to read with caution
+associations_signature.tsv	marker	string	signature_id of signatures.tsv
+associations_signature.tsv	adjust	string	infl or none
+associations_signature.tsv	view_id	string	view_id: an analysis view of views.tsv
+associations_signature.tsv	n	number	Patients
+associations_signature.tsv	events	number	Responders
+associations_signature.tsv	est	number	log odds ratio per SD of the score (as for genes)
+associations_signature.tsv	se	number	Standard error
+associations_signature.tsv	ci_lo	number	Lower 95% limit (log scale)
+associations_signature.tsv	ci_hi	number	Upper 95% limit (log scale)
+associations_signature.tsv	p	number	Two-sided p
+associations_signature.tsv	vif	number	Variance inflation factor
+associations_signature.tsv	n_complete	number	Complete cases
+associations_signature.tsv	iter	string	logistf iterations
+associations_signature.tsv	converged	string	Convergence
+associations_signature.tsv	n_warnings	number	Warnings
+associations_signature.tsv	I2	number	Heterogeneity I2 (pooled rows)
+associations_signature.tsv	k	number	Cohorts pooled
+associations_signature.tsv	q_bh	number	Benjamini-Hochberg q over the signatures within adjustment and view (41 adjusted, since the inflammation score itself is not adjusted for; 42 unadjusted); an atlas family, so it differs from the study's q values (154-test secondary family)
+associations_signature.tsv	component_flag	number	Pooled rows: worst status of the component cohort fits (2, 1, 0 as for genes)
+cohorts.tsv	series	string	GEO series
+cohorts.tsv	platform	string	GEO platform
+cohorts.tsv	arrays_in_series	integer	Arrays (CEL files) in the series
+cohorts.tsv	trial	string	Trial or cohort
+cohorts.tsv	role	string	Role after the identity audit
+cohorts.tsv	week0_arrays_in_atlas	integer	Week-0 arrays of this series in samples.tsv
+cohorts.tsv	primary_patients	integer	Patients of this series in the study's primary analysis set
+cohorts.tsv	views	string	Views the series' patients enter
+cohorts.tsv	note	string	Identity findings and exclusions
+gene_aliases.tsv	alias	string	Alias or previous symbol, upper case
+gene_aliases.tsv	symbol	string	Universe symbol it maps to
+gene_aliases.tsv	source	string	Mapping source (Bioconductor org.Hs.eg.db, from NCBI Gene)
+gene_standardization.tsv.gz	gene	string	HGNC symbol
+gene_standardization.tsv.gz	score_set	string	Standardization set
+gene_standardization.tsv.gz	series	string	GEO series
+gene_standardization.tsv.gz	n	integer	Patients
+gene_standardization.tsv.gz	mean_log2	number	Mean log2 RMA expression over the set's patients (the per-SD scale's centre)
+gene_standardization.tsv.gz	sd_log2	number	Standard deviation over the set's patients: one unit of the per-SD odds ratios
+gene_standardization.tsv.gz	r_with_infl	number	Pearson correlation of the gene with the inflammation score in the set
+gene_summaries.tsv.gz	gene	string	HGNC symbol
+gene_summaries.tsv.gz	view_id	string	view_id: an analysis view of views.tsv (within-arm views only)
+gene_summaries.tsv.gz	group	string	responders or non_responders
+gene_summaries.tsv.gz	n	integer	Patients in the group
+gene_summaries.tsv.gz	mean_log2	number	Mean of log2 RMA expression
+gene_summaries.tsv.gz	sd_log2	number	Standard deviation of log2 RMA expression
+identity/array_hash_pairs.tsv	gse_a	string	Series A
+identity/array_hash_pairs.tsv	gsm_a	string	Array in A
+identity/array_hash_pairs.tsv	gse_b	string	Series B
+identity/array_hash_pairs.tsv	gsm_b	string	Array in B
+identity/array_hash_pairs.tsv	same_gsm_accession	boolean	True when both series list the same GSM record
+identity/array_hash_pairs.tsv	md5_decompressed_cel	string	Shared MD5 of the decompressed CEL content
+identity/expression_pairs.tsv	gse_a	string	Series A
+identity/expression_pairs.tsv	gsm_a	string	Array in A
+identity/expression_pairs.tsv	gse_b	string	Series B
+identity/expression_pairs.tsv	gsm_b	string	Best-matching array in B
+identity/expression_pairs.tsv	pearson_r	number	Pearson r over the uniformly reprocessed gene profile (pairs above 0.995)
+identity/expression_route_summary.tsv	series_a	string	Series A
+identity/expression_route_summary.tsv	series_b	string	Series B (same platform)
+identity/expression_route_summary.tsv	genes	integer	Genes compared
+identity/expression_route_summary.tsv	arrays_best_r_above_0_995	integer	Arrays of A whose best match in B has r > 0.995
+identity/expression_route_summary.tsv	arrays_of_series_a	integer	Arrays of A
+identity/expression_route_summary.tsv	median_best_r	number	Median best-match r
+identity/expression_route_summary.tsv	median_second_best_r	number	Median second-best r
+identity/gse73661_record_audit.tsv	gsm	string	GSE73661 record
+identity/gse73661_record_audit.tsv	title	string	Record title
+identity/gse73661_record_audit.tsv	source_patient	integer	Patient number in the source name
+identity/gse73661_record_audit.tsv	ch_study_individual_number	integer	Patient number in the characteristics
+identity/gse73661_record_audit.tsv	title_week	string	Week in the title
+identity/gse73661_record_audit.tsv	char_week	string	Week in the characteristics
+identity/gse73661_record_audit.tsv	ch_induction_therapy_maintenance_therapy	string	Arm code
+identity/gse73661_record_audit.tsv	ch_mayo_endoscopic_subscore	integer	Mayo endoscopic subscore
+identity/gse73661_record_audit.tsv	patient_mismatch	boolean	Source-name and characteristics patient numbers differ
+identity/gse73661_record_audit.tsv	week_mismatch	boolean	Title and characteristics weeks differ
+identity/gse73661_record_audit.tsv	week_unparsed	boolean	Week could not be parsed
+identity/negative_check_confirmation.tsv	query_patient	integer	Flagged GSE73661 patient
+identity/negative_check_confirmation.tsv	query_arm	string	Arm code
+identity/negative_check_confirmation.tsv	target	string	Best-matching GSE16879 patient
+identity/negative_check_confirmation.tsv	target_disease	string	Disease of the target (GEMINI enrolled UC only)
+identity/negative_check_confirmation.tsv	r_week0	number	Week-0 r
+identity/negative_check_confirmation.tsv	null_best_of_N_p95	number	95th percentile of best-of-N r between different GSE16879 patients
+identity/negative_check_confirmation.tsv	post_arrays	integer	Post-treatment arrays of the query
+identity/negative_check_confirmation.tsv	post_best_same_target	boolean	All post-treatment arrays best-match the same target
+identity/negative_check_confirmation.tsv	r_post_max	number	Highest post-treatment r
+identity/negative_check_vedolizumab_placebo.tsv	query_gsm	string	GSE73661 vedolizumab or placebo week-0 array
+identity/negative_check_vedolizumab_placebo.tsv	query_patient	integer	Study individual number
+identity/negative_check_vedolizumab_placebo.tsv	query_arm	string	Arm code
+identity/negative_check_vedolizumab_placebo.tsv	target_set	string	Arrays searched
+identity/negative_check_vedolizumab_placebo.tsv	best_target	string	Best-matching array
+identity/negative_check_vedolizumab_placebo.tsv	r_best	number	Its r
+identity/negative_check_vedolizumab_placebo.tsv	above_threshold	boolean	r above 0.673
+identity/person_panel_genes.tsv	gene	string	Panel gene
+identity/person_panel_genes.tsv	stability_GSE16879	number	Week-0 vs post-treatment correlation across patients in GSE16879
+identity/person_panel_genes.tsv	stability_GSE73661	number	The same in GSE73661
+identity/person_panel_genes.tsv	stability_min	number	Smaller of the two
+identity/person_panel_matches.tsv	gsm_73661	string	GSE73661 infliximab week-0 array
+identity/person_panel_matches.tsv	patient_73661	integer	GSE73661 study individual number
+identity/person_panel_matches.tsv	label_73661	string	Healing label in GSE73661
+identity/person_panel_matches.tsv	best_gsm_16879	string	Best-matching GSE16879 UC week-0 array
+identity/person_panel_matches.tsv	best_patient_16879	string	Its patient
+identity/person_panel_matches.tsv	label_16879	string	Healing label in GSE16879
+identity/person_panel_matches.tsv	r_best	number	Pearson r over the 33 panel genes
+identity/person_panel_matches.tsv	r_second	number	Second-best r
+identity/person_panel_matches.tsv	sex_concordant	boolean	Sex-chromosome genes agree
+identity/person_panel_matches.tsv	mutual_top	boolean	Mutual best match
+identity/person_panel_matches.tsv	above_diff_person_p99	boolean	r above the different-person 99th percentile (0.673)
+identity/person_panel_matches.tsv	called_shared	boolean	All three criteria met
+identity/person_panel_matches.tsv	labels_agree	boolean	Healing labels agree
+identity/person_panel_matches.tsv	post_best_16879	string	Best GSE16879 match of the patient's post-treatment array
+identity/person_panel_matches.tsv	r_post	number	Its r
+identity/person_panel_matches.tsv	same_person_as_week0_match	boolean	Post-treatment array re-matches the same patient
+identity/person_panel_matches.tsv	best_match_all_ibd	string	Best match among all 121 GSE16879 IBD arrays
+identity/person_panel_matches.tsv	best_match_all_ibd_disease	string	Its disease
+identity/person_panel_matches.tsv	same_as_uc_only_match	boolean	Same patient as the UC-only search
+identity/person_panel_matches.tsv	disjoint_panel_best	string	Best match with a panel chosen on other donors
+identity/person_panel_matches.tsv	disjoint_panel_r	number	Its r
+identity/person_panel_matches.tsv	disjoint_panel_called	boolean	Called with the disjoint panel
+identity/person_panel_matches.tsv	disjoint_panel_same_best	boolean	Same best match as the original panel
+identity/person_panel_validation.tsv	series	string	Series
+identity/person_panel_validation.tsv	barcode_genes_from_half_A	integer	Panel genes selected on half A of the patients
+identity/person_panel_validation.tsv	half_B_pairs	integer	Same-person week-0/post pairs in half B
+identity/person_panel_validation.tsv	top1_reidentified	integer	Pairs re-identified as top-1 match
+identity/person_panel_validation.tsv	same_person_r_median	number	Median same-person r
+identity/person_panel_validation.tsv	same_person_r_min	number	Minimum same-person r
+identity/person_panel_validation.tsv	different_person_r_p99	number	99th percentile of different-person r
+identity/summary.tsv	metric	string	Identity-audit quantity
+identity/summary.tsv	value	string	Value
+identity/summary.tsv	source	string	Study file it was read or counted from
+provenance/01_data_layer.inputs.tsv	input	string	Study file read (path relative to the study repository)
+provenance/01_data_layer.inputs.tsv	sha256	string	SHA-256 of the file when read
+provenance/02_gene_summaries.inputs.tsv	input	string	Study file read (path relative to the study repository)
+provenance/02_gene_summaries.inputs.tsv	sha256	string	SHA-256 of the file when read
+provenance/02b_gene_aliases.inputs.tsv	input	string	Study file read (path relative to the study repository)
+provenance/02b_gene_aliases.inputs.tsv	sha256	string	SHA-256 of the file when read
+provenance/03_associations.inputs.tsv	input	string	Study file read (path relative to the study repository)
+provenance/03_associations.inputs.tsv	sha256	string	SHA-256 of the file when read
+provenance/04_check_against_paper.inputs.tsv	input	string	Study file read (path relative to the study repository)
+provenance/04_check_against_paper.inputs.tsv	sha256	string	SHA-256 of the file when read
+provenance/10b_permutation_null.inputs.tsv	input	string	Study file read (path relative to the study repository)
+provenance/10b_permutation_null.inputs.tsv	sha256	string	SHA-256 of the file when read
+provenance/software.tsv	component	string	Software
+provenance/software.tsv	version	string	Version used for this build
+references.tsv	key	string	Reference key
+references.tsv	pmid	integer	PubMed ID
+references.tsv	doi_given	number	DOI as cited
+references.tsv	doi_registry	string	DOI from the registry
+references.tsv	status	string	PASS = verified against PubMed or Crossref by the study
+references.tsv	source	string	Verification source
+references.tsv	first_author	string	First author
+references.tsv	year	integer	Year
+references.tsv	title	string	Title
+references.tsv	journal	string	Journal
+sample_scores.tsv	gsm	string	GEO sample accession
+sample_scores.tsv	series	string	GEO series
+sample_scores.tsv	score_set	string	Standardization set: primary, cd_colon, cd_ileum or replicate (scores are standardized within the set's patients of each series)
+sample_scores.tsv	infl	number	Inflammation score (study derivation): standardized score (see signatures.tsv)
+sample_scores.tsv	bMIS_published	number	bMIS-UC (published list): standardized score (see signatures.tsv)
+sample_scores.tsv	OSM_expr	number	OSM expression: standardized score (see signatures.tsv)
+sample_scores.tsv	GIMATS	number	GIMATS (high genes): standardized score (see signatures.tsv)
+sample_scores.tsv	GIMATS_diff	number	GIMATS (high minus low): standardized score (see signatures.tsv)
+sample_scores.tsv	IL1_M4	number	IL-1 stromal module M4: standardized score (see signatures.tsv)
+sample_scores.tsv	IL1_M5	number	IL-1 neutrophil module M5: standardized score (see signatures.tsv)
+sample_scores.tsv	IL1_stromal_neutrophil	number	IL-1 stromal-neutrophil score: standardized score (see signatures.tsv)
+sample_scores.tsv	pavlidis_TNF	number	Organoid TNF response (top 50): standardized score (see signatures.tsv)
+sample_scores.tsv	pavlidis_IFNG	number	Organoid IFN-gamma response (top 50): standardized score (see signatures.tsv)
+sample_scores.tsv	pavlidis_IL13	number	Organoid IL-13 response (top 50): standardized score (see signatures.tsv)
+sample_scores.tsv	pavlidis_IL17A	number	Organoid IL-17A response (top 50): standardized score (see signatures.tsv)
+sample_scores.tsv	pavlidis_TES	number	Organoid total epithelial score (TES): standardized score (see signatures.tsv)
+sample_scores.tsv	pavlidis_IL22	number	Organoid IL-22 response (top 50): standardized score (see signatures.tsv)
+sample_scores.tsv	ulm_parse_IL1beta	number	PBMC IL-1-beta programme (Parse dictionary): standardized score (see signatures.tsv)
+sample_scores.tsv	ulm_parse_IFNgamma	number	PBMC IFN-gamma programme (Parse dictionary): standardized score (see signatures.tsv)
+sample_scores.tsv	ulm_parse_IL12	number	PBMC IL-12 programme (Parse dictionary): standardized score (see signatures.tsv)
+sample_scores.tsv	ulm_parse_IL10	number	PBMC IL-10 programme (Parse dictionary): standardized score (see signatures.tsv)
+sample_scores.tsv	ulm_parse_TL1A	number	PBMC TL1A programme (Parse dictionary): standardized score (see signatures.tsv)
+sample_scores.tsv	ulm_parse_IL13	number	PBMC IL-13 programme (Parse dictionary): standardized score (see signatures.tsv)
+sample_scores.tsv	ulm_capeling_TA_TNFA	number	Organoid transit-amplifying TNF programme (Capeling dictionary): standardized score (see signatures.tsv)
+sample_scores.tsv	ulm_capeling_TA_IFNG	number	Organoid transit-amplifying IFN-gamma programme (Capeling dictionary): standardized score (see signatures.tsv)
+sample_scores.tsv	ulm_capeling_TA_IL22	number	Organoid transit-amplifying IL-22 programme (Capeling dictionary): standardized score (see signatures.tsv)
+sample_scores.tsv	ulm_capeling_TA_IL13	number	Organoid transit-amplifying IL-13 programme (Capeling dictionary): standardized score (see signatures.tsv)
+sample_scores.tsv	ulm_capeling_TA_cytomix	number	Organoid transit-amplifying cytokine mix programme (Capeling dictionary): standardized score (see signatures.tsv)
+sample_scores.tsv	ulm_capeling_colonocyte_TNFA	number	Organoid colonocyte TNF programme (Capeling dictionary): standardized score (see signatures.tsv)
+sample_scores.tsv	ulm_capeling_colonocyte_IFNG	number	Organoid colonocyte IFN-gamma programme (Capeling dictionary): standardized score (see signatures.tsv)
+sample_scores.tsv	ulm_capeling_colonocyte_IL22	number	Organoid colonocyte IL-22 programme (Capeling dictionary): standardized score (see signatures.tsv)
+sample_scores.tsv	ulm_capeling_colonocyte_IL13	number	Organoid colonocyte IL-13 programme (Capeling dictionary): standardized score (see signatures.tsv)
+sample_scores.tsv	ulm_capeling_colonocyte_cytomix	number	Organoid colonocyte cytokine mix programme (Capeling dictionary): standardized score (see signatures.tsv)
+sample_scores.tsv	ulm_cytosig_TNFA	number	CytoSig TNF (marginal): standardized score (see signatures.tsv)
+sample_scores.tsv	mlm_cytosig_TNFA	number	CytoSig TNF (joint, conditional): standardized score (see signatures.tsv)
+sample_scores.tsv	ulm_cytosig_OSM	number	CytoSig OSM (marginal): standardized score (see signatures.tsv)
+sample_scores.tsv	mlm_cytosig_OSM	number	CytoSig OSM (joint, conditional): standardized score (see signatures.tsv)
+sample_scores.tsv	ulm_cytosig_IL1B	number	CytoSig IL-1-beta (marginal): standardized score (see signatures.tsv)
+sample_scores.tsv	mlm_cytosig_IL1B	number	CytoSig IL-1-beta (joint, conditional): standardized score (see signatures.tsv)
+sample_scores.tsv	ulm_cytosig_IFNG	number	CytoSig IFN-gamma (marginal): standardized score (see signatures.tsv)
+sample_scores.tsv	mlm_cytosig_IFNG	number	CytoSig IFN-gamma (joint, conditional): standardized score (see signatures.tsv)
+sample_scores.tsv	D_TNF	number	TNF-program dominance (study primary marker): standardized score (see signatures.tsv)
+sample_scores.tsv	D_TNF_marginal	number	TNF dominance, marginal activities: standardized score (see signatures.tsv)
+sample_scores.tsv	D_TNF_epi_TA	number	Epithelial TNF dominance, TA cells: standardized score (see signatures.tsv)
+sample_scores.tsv	D_TNF_epi_colonocyte	number	Epithelial TNF dominance, colonocytes: standardized score (see signatures.tsv)
+samples.tsv	gsm	string	GEO sample accession of the week-0 array
+samples.tsv	series	string	GEO series
+samples.tsv	platform	string	GEO platform
+samples.tsv	cohort	string	Cohort label of the study
+samples.tsv	patient	string	Patient identifier as deposited (title, subject or study individual number)
+samples.tsv	disease	string	UC, CDc (Crohn's colitis) or CDi (Crohn's ileitis)
+samples.tsv	drug	string	Drug
+samples.tsv	dose	string	Dose or arm code as deposited
+samples.tsv	arm_class	string	anti-TNF, anti-integrin, anti-IL-12/23 or placebo
+samples.tsv	endpoint	string	Primary end point of the cohort
+samples.tsv	response	number	1 = responder at the end point, 0 = non-responder; blank = no label
+samples.tsv	label_source	string	GEO field the response label was read from
+samples.tsv	label_source_gsm	string	GEO record the label was read from (for GSE73661, the patient's first post-baseline biopsy in the same arm; otherwise the week-0 record itself)
+samples.tsv	alt_endpoint	string	Alternative end point, if deposited
+samples.tsv	alt_response	number	Label at the alternative end point
+samples.tsv	alt_label_source	string	GEO field of the alternative label
+samples.tsv	alt_label_source_gsm	string	GEO record of the alternative label (for ACT1, the patient's first GSE12251 record)
+samples.tsv	severity_covariate	string	Clinical severity recorded in GEO (total Mayo score, baseline Mayo endoscopic subscore, prior anti-TNF)
+samples.tsv	include_primary	boolean	True if the patient is in the study's primary analysis set
+samples.tsv	exclusion_reason	string	Why a patient is outside the primary set
+samples.tsv	atlas_views	string	Views the patient enters (semicolon-separated)
+samples.tsv	same_patient_as	string	Patient of another series called the same person by the person-stable gene panel (all three criteria met); best matches that fail a criterion are in panel_best_match only
+samples.tsv	cel_md5_decompressed	string	MD5 of the decompressed CEL file content
+samples.tsv	byte_identical_to	string	Arrays of other series with identical decompressed CEL content (series:GSM)
+samples.tsv	expression_duplicate_of	string	Arrays of other series with Pearson r > 0.995 over the uniformly reprocessed profile
+samples.tsv	panel_best_match	string	Best-matching GSE16879 patient by the person-stable gene panel (GSE73661 infliximab arm only)
+samples.tsv	panel_r_best	number	Pearson r with the best match over the panel genes
+samples.tsv	panel_r_second	number	Pearson r with the second-best match
+samples.tsv	panel_sex_concordant	string	Sex-chromosome genes agree
+samples.tsv	panel_mutual_best	string	Each is the other's best match
+samples.tsv	panel_above_threshold	string	r above the 99th percentile of different-person r within series
+samples.tsv	panel_called_same_patient	string	All three criteria met
+signatures.tsv	signature_id	string	Identifier (the column name in sample_scores.tsv and the marker in associations_signature.tsv)
+signatures.tsv	label	string	Display label
+signatures.tsv	family	string	inflammation, published_baseline, dictionary_programme or study_marker
+signatures.tsv	sources	string	Keys of references.tsv
+signatures.tsv	scoring	string	How the score is computed (the study's code/07_features.py and code/07b_baselines.R)
+signatures.tsv	gene_list_in_study	string	Frozen gene list in the study repository (not redistributed here)
+signatures.tsv	adjust_modes	string	Adjustments computed: infl (inflammation score) and/or none
+signatures.tsv	note	string	Notes
+signatures.tsv	genes_in_universe	number	Genes of the signature in the 17,168-gene universe
+views.tsv	view_id	string	Identifier of the analysis view (a cohort arm, an interaction, or a pooled estimate)
+views.tsv	order	integer	Display order
+views.tsv	kind	string	within_arm (odds ratio within one arm), interaction (ratio of odds ratios, drug vs placebo), or pooled (fixed-effect pool of the rows named in pooled_into: an odds ratio, or for POOL_antiTNFxPBO a ratio of odds ratios)
+views.tsv	section	string	Display group: anti-TNF, anti-integrin, anti-IL-12/23, placebo, interaction, crohns, same_patients
+views.tsv	source_test	string	The study's test the view reproduces (H1, H2, H3a, H3b, H3c, UST_arm; CD = S6, REP = S7, ALT_* = S5 alternative end points)
+views.tsv	cohort_key	string	Cohort label in the study's analysis-set table
+views.tsv	label	string	Display label
+views.tsv	trial	string	Trial or cohort
+views.tsv	series	string	GEO series of the arrays
+views.tsv	platform	string	GEO platform (GPL570 HG-U133 Plus 2.0; GPL13158 HT HG-U133+ PM; GPL6244 HuGene 1.0 ST)
+views.tsv	disease	string	UC or Crohn's disease site
+views.tsv	drug	string	Drug of the arm(s)
+views.tsv	comparator	string	Comparator arm of an interaction view
+views.tsv	endpoint	string	Response end point
+views.tsv	label_field	string	Where the response label was read: GEO series and characteristics field (or source name)
+views.tsv	role	string	primary, crohns_sensitivity, replicate (same patients on another platform), alternative_endpoint (same patients, another end point)
+views.tsv	pooled_into	string	Pooled view this row enters, if any
+views.tsv	note	string	Caveats
+views.tsv	n	integer	Patients in the view (sum over components for pooled views)
+views.tsv	responders	integer	Patients with response = 1
+views.tsv	non_responders	integer	Patients with response = 0

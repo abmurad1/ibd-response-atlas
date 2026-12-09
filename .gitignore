@@ -1,0 +1,7 @@
+.venv/
+work/
+site/downloads/
+.claude/
+__pycache__/
+.DS_Store
+*.part

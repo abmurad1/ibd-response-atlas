@@ -1,0 +1,45 @@
+# Deploys the static atlas to GitHub Pages: the app (site/) plus the versioned data layer (data/)
+# as site/downloads/<version>/ with its license. Nothing is rebuilt here; the job only verifies the
+# committed files (code/07_verify_site.py, code/08_release.py --check) and stops on any failure.
+# Enable it in the repository: Settings > Pages > Source: "GitHub Actions". Runs on pushes to main that touch the site or the data, or by hand.
+name: Deploy atlas to GitHub Pages
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["site/**", "data/**", "config/VERSION", ".github/workflows/pages.yml"]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify the site against the data layer and the release metadata
+        run: |
+          python -m pip install --quiet "pandas==3.1.2"
+          VER="$(tr -d '[:space:]' < config/VERSION)"
+          mkdir -p site/downloads && cp -R "data/$VER" "site/downloads/$VER" && cp data/LICENSE.md site/downloads/LICENSE.md
+          python -I code/07_verify_site.py
+          python -I code/08_release.py --check
+      - name: Assemble the site
+        run: |
+          mkdir -p _site
+          cp -R site/. _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

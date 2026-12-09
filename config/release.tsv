@@ -1,0 +1,14 @@
+key	value	note
+release_date	2026-12-08	Release date (YYYY-MM-DD)
+study_title	Cytokine-program composition and drug-class-specific response to biologic therapy in ulcerative colitis: a prespecified multicohort analysis	Title of the companion study's manuscript
+study_status	submitted	submitted, preprint or published; the companion study was submitted on 8 Dec 2026, with no preprint
+study_zenodo_doi	10.5281/zenodo.24964172	DOI of the companion study's deposit (analysis code, frozen plans and results; version 1.0.0; findable in DataCite, 8 Dec 2026)
+study_zenodo_title	Cytokine-program composition and drug-class-specific response to biologic therapy in ulcerative colitis: analysis code, frozen plans and results	Title of that deposit, as registered
+study_preprint_server		bioRxiv or medRxiv, only if study_status is preprint
+study_preprint_doi		Preprint DOI, only if study_status is preprint
+study_journal		Journal, only if study_status is published
+study_article_doi		Article DOI, only if study_status is published
+zenodo_doi	10.5281/zenodo.24989372	DOI of the atlas deposit on Zenodo
+repository_url	https://github.com/abmurad1/ibd-response-atlas	Public repository URL
+site_url	https://abmurad1.github.io/ibd-response-atlas/	Public URL of the atlas
+hf_space_url		Optional mirror URL; empty if none

@@ -1,0 +1,10 @@
+gsm	title	source_patient	ch_study_individual_number	title_week	char_week	ch_induction_therapy_maintenance_therapy	ch_mayo_endoscopic_subscore	patient_mismatch	week_mismatch	week_unparsed
+GSM1900163	Bp1024_UC R W12_vdz4w_37	75	37	W12	W12	vdz4w	0	True	False	False
+GSM1900165	Bp1026_UC NR W12_vdz4w_24	78	24	W12	W12	vdz4w	3	True	False	False
+GSM1900166	Bp1029_UC NR W12_vdz4w_78	32	78	W12	W12	vdz4w	2	True	False	False
+GSM1900167	Bp1032_UC NR W12_vdz4w_32	51	32	W12	W12	vdz4w	3	True	False	False
+GSM1900168	Bp1035_UC NR W12_vdz4w_51	70	51	W12	W12	vdz4w	2	True	False	False
+GSM1900169	Bp1036_UC NR W12_vdz4w_70	56	70	W12	W12	vdz4w	3	True	False	False
+GSM1900194	Bp1408_UC R W12_vdz4w_37	37	37	W12	W52	vdz4w	0	False	True	False
+GSM1900197	Bp1428_UC R W12_vdz4w_71	71	71	W12	W52	vdz4w	0	False	True	False
+GSM1900198	Bp1429_UC R W12_vdz4w_26	26	26	W12	W52	vdz4w	1	False	True	False

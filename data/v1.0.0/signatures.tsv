@@ -1,0 +1,43 @@
+signature_id	label	family	sources	scoring	gene_list_in_study	adjust_modes	note	genes_in_universe
+infl	Inflammation score (study derivation)	inflammation	Argmann2023	GSVA of 567 genes up in active UC vs non-IBD control mucosa in >=3 of 4 series (the Argmann procedure applied to the deposited controls)	config/signatures/infl_argmann_procedure.tsv	none	The covariate of every adjusted model; shown unadjusted only.	567
+bMIS_published	bMIS-UC (published list)	inflammation	Argmann2023	GSVA of Argmann et al.'s published bMIS-UC genes in the universe	config/signatures/baseline_bMIS_UC.tsv	infl;none	The study's S14 uses it in place of infl.	324
+OSM_expr	OSM expression	published_baseline	West2017	within-series z of OSM		infl;none	Same quantity as the gene OSM.	1
+GIMATS	GIMATS (high genes)	published_baseline	Martin2019;Shi2021	mean within-series z of the GIMATS-high genes (Shi et al. list)	config/signatures/baseline_GIMATS.tsv	infl;none		54
+GIMATS_diff	GIMATS (high minus low)	published_baseline	Martin2019;Shi2021	mean z(high) - mean z(low)	config/signatures/baseline_GIMATS.tsv	infl;none	The study's S15 form.	73
+IL1_M4	IL-1 stromal module M4	published_baseline	Friedrich2021	module eigengene (first principal component, sign along the module mean)	config/signatures/baseline_IL1_M4.tsv	infl;none		39
+IL1_M5	IL-1 neutrophil module M5	published_baseline	Friedrich2021	module eigengene (first principal component, sign along the module mean)	config/signatures/baseline_IL1_M5.tsv	infl;none		55
+IL1_stromal_neutrophil	IL-1 stromal-neutrophil score	published_baseline	Friedrich2021	mean of the standardized M4 and M5 eigengenes	config/signatures/baseline_IL1_M4.tsv;config/signatures/baseline_IL1_M5.tsv	infl;none		94
+pavlidis_TNF	Organoid TNF response (top 50)	published_baseline	Pavlidis2022CR	GSVA of the organoid top-50 signature	config/signatures/baseline_pavlidis_TNF.tsv	infl;none		42
+pavlidis_IFNG	Organoid IFN-gamma response (top 50)	published_baseline	Pavlidis2022CR	GSVA of the organoid top-50 signature	config/signatures/baseline_pavlidis_IFNG.tsv	infl;none		45
+pavlidis_IL13	Organoid IL-13 response (top 50)	published_baseline	Pavlidis2022CR	GSVA of the organoid top-50 signature	config/signatures/baseline_pavlidis_IL13.tsv	infl;none		40
+pavlidis_IL17A	Organoid IL-17A response (top 50)	published_baseline	Pavlidis2022CR	GSVA of the organoid top-50 signature	config/signatures/baseline_pavlidis_IL17A.tsv	infl;none		45
+pavlidis_TES	Organoid total epithelial score (TES)	published_baseline	Pavlidis2022CR	sum of the four organoid GSVA scores (TNF, IFN-gamma, IL-13, IL-17A)		infl;none		
+pavlidis_IL22	Organoid IL-22 response (top 50)	published_baseline	Pavlidis2022NC	GSVA of the IL-22 top-50 signature	config/signatures/baseline_pavlidis_IL22.tsv	infl;none		48
+ulm_parse_IL1beta	PBMC IL-1-beta programme (Parse dictionary)	dictionary_programme	Oesinghaus2025	decoupler ULM t-value on within-series gene z-scores	config/signatures/parse_IL1beta.tsv	infl;none		714
+ulm_parse_IFNgamma	PBMC IFN-gamma programme (Parse dictionary)	dictionary_programme	Oesinghaus2025	decoupler ULM t-value on within-series gene z-scores	config/signatures/parse_IFNgamma.tsv	infl;none		668
+ulm_parse_IL12	PBMC IL-12 programme (Parse dictionary)	dictionary_programme	Oesinghaus2025	decoupler ULM t-value on within-series gene z-scores	config/signatures/parse_IL12.tsv	infl;none		236
+ulm_parse_IL10	PBMC IL-10 programme (Parse dictionary)	dictionary_programme	Oesinghaus2025	decoupler ULM t-value on within-series gene z-scores	config/signatures/parse_IL10.tsv	infl;none		208
+ulm_parse_TL1A	PBMC TL1A programme (Parse dictionary)	dictionary_programme	Oesinghaus2025	decoupler ULM t-value on within-series gene z-scores	config/signatures/parse_TL1A.tsv	infl;none		168
+ulm_parse_IL13	PBMC IL-13 programme (Parse dictionary)	dictionary_programme	Oesinghaus2025	decoupler ULM t-value on within-series gene z-scores	config/signatures/parse_IL13.tsv	infl;none		139
+ulm_capeling_TA_TNFA	Organoid transit-amplifying TNF programme (Capeling dictionary)	dictionary_programme	Capeling2026	decoupler ULM t-value on within-series gene z-scores	config/signatures/capeling_TA_TNFA.tsv	infl;none		82
+ulm_capeling_TA_IFNG	Organoid transit-amplifying IFN-gamma programme (Capeling dictionary)	dictionary_programme	Capeling2026	decoupler ULM t-value on within-series gene z-scores	config/signatures/capeling_TA_IFNG.tsv	infl;none		142
+ulm_capeling_TA_IL22	Organoid transit-amplifying IL-22 programme (Capeling dictionary)	dictionary_programme	Capeling2026	decoupler ULM t-value on within-series gene z-scores	config/signatures/capeling_TA_IL22.tsv	infl;none		19
+ulm_capeling_TA_IL13	Organoid transit-amplifying IL-13 programme (Capeling dictionary)	dictionary_programme	Capeling2026	decoupler ULM t-value on within-series gene z-scores	config/signatures/capeling_TA_IL13.tsv	infl;none		73
+ulm_capeling_TA_cytomix	Organoid transit-amplifying cytokine mix programme (Capeling dictionary)	dictionary_programme	Capeling2026	decoupler ULM t-value on within-series gene z-scores	config/signatures/capeling_TA_cytomix.tsv	infl;none		236
+ulm_capeling_colonocyte_TNFA	Organoid colonocyte TNF programme (Capeling dictionary)	dictionary_programme	Capeling2026	decoupler ULM t-value on within-series gene z-scores	config/signatures/capeling_colonocyte_TNFA.tsv	infl;none		70
+ulm_capeling_colonocyte_IFNG	Organoid colonocyte IFN-gamma programme (Capeling dictionary)	dictionary_programme	Capeling2026	decoupler ULM t-value on within-series gene z-scores	config/signatures/capeling_colonocyte_IFNG.tsv	infl;none		397
+ulm_capeling_colonocyte_IL22	Organoid colonocyte IL-22 programme (Capeling dictionary)	dictionary_programme	Capeling2026	decoupler ULM t-value on within-series gene z-scores	config/signatures/capeling_colonocyte_IL22.tsv	infl;none		18
+ulm_capeling_colonocyte_IL13	Organoid colonocyte IL-13 programme (Capeling dictionary)	dictionary_programme	Capeling2026	decoupler ULM t-value on within-series gene z-scores	config/signatures/capeling_colonocyte_IL13.tsv	infl;none		39
+ulm_capeling_colonocyte_cytomix	Organoid colonocyte cytokine mix programme (Capeling dictionary)	dictionary_programme	Capeling2026	decoupler ULM t-value on within-series gene z-scores	config/signatures/capeling_colonocyte_cytomix.tsv	infl;none		146
+ulm_cytosig_TNFA	CytoSig TNF (marginal)	dictionary_programme	JiangCytoSig2021	decoupler ULM t-value on the CytoSig signature	(CytoSig signature.centroid; GPL-3, not redistributed)	infl;none		4809
+mlm_cytosig_TNFA	CytoSig TNF (joint, conditional)	dictionary_programme	JiangCytoSig2021	decoupler MLM of TNF, OSM, IL-1-beta and IFN-gamma together	(CytoSig signature.centroid; GPL-3, not redistributed)	infl;none		4809
+ulm_cytosig_OSM	CytoSig OSM (marginal)	dictionary_programme	JiangCytoSig2021	decoupler ULM t-value on the CytoSig signature	(CytoSig signature.centroid; GPL-3, not redistributed)	infl;none		4809
+mlm_cytosig_OSM	CytoSig OSM (joint, conditional)	dictionary_programme	JiangCytoSig2021	decoupler MLM of TNF, OSM, IL-1-beta and IFN-gamma together	(CytoSig signature.centroid; GPL-3, not redistributed)	infl;none		4809
+ulm_cytosig_IL1B	CytoSig IL-1-beta (marginal)	dictionary_programme	JiangCytoSig2021	decoupler ULM t-value on the CytoSig signature	(CytoSig signature.centroid; GPL-3, not redistributed)	infl;none		4809
+mlm_cytosig_IL1B	CytoSig IL-1-beta (joint, conditional)	dictionary_programme	JiangCytoSig2021	decoupler MLM of TNF, OSM, IL-1-beta and IFN-gamma together	(CytoSig signature.centroid; GPL-3, not redistributed)	infl;none		4809
+ulm_cytosig_IFNG	CytoSig IFN-gamma (marginal)	dictionary_programme	JiangCytoSig2021	decoupler ULM t-value on the CytoSig signature	(CytoSig signature.centroid; GPL-3, not redistributed)	infl;none		4809
+mlm_cytosig_IFNG	CytoSig IFN-gamma (joint, conditional)	dictionary_programme	JiangCytoSig2021	decoupler MLM of TNF, OSM, IL-1-beta and IFN-gamma together	(CytoSig signature.centroid; GPL-3, not redistributed)	infl;none		4809
+D_TNF	TNF-program dominance (study primary marker)	study_marker	JiangCytoSig2021	z(MLM TNF) - mean(z(MLM OSM), z(MLM IL-1-beta), z(MLM IFN-gamma)), re-standardized		infl;none	The study's prespecified primary marker (H1 not supported).	
+D_TNF_marginal	TNF dominance, marginal activities	study_marker	JiangCytoSig2021	as D_TNF with ULM activities		infl;none	The study's S1.	
+D_TNF_epi_TA	Epithelial TNF dominance, TA cells	study_marker	Capeling2026	z(TA TNF) - z(TA IFN-gamma)		infl;none	The study's S2.	
+D_TNF_epi_colonocyte	Epithelial TNF dominance, colonocytes	study_marker	Capeling2026	z(colonocyte TNF) - z(colonocyte IFN-gamma)		infl;none	The study's S3.	

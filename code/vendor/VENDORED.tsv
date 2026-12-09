@@ -1,0 +1,3 @@
+file	source	source_commit	sha256_source_file	note
+lib_estimators.R	code/lib_estimators.R	a0798b4eb5544ec673f3678661ba599a2faf4309	8ac90330d2ee638fb6b9314ee66474b3dc27928899e75e24138709776c436111	byte-identical copy
+firth_audit.R	code/08d_fit_audit.R (function firth_audit, lines 19-34)	a0798b4eb5544ec673f3678661ba599a2faf4309	bc6dd43af869fd284bef57eb1f9ac695e28bfa0f40a9548ea530330eaa54cd3a	function text identical; header comment added

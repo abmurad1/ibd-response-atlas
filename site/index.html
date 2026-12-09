@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Gene and signature associations with response to anti-TNF, vedolizumab and ustekinumab in ulcerative colitis, adjusted for inflammation, with placebo-arm interactions and a cohort-independence audit of the public trial series.">
+<title>IBD Response Atlas</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="#/">IBD Response Atlas</a>
+    <form class="search" id="search" role="search" autocomplete="off">
+      <label class="visually-hidden" for="q">Gene symbol</label>
+      <input id="q" name="q" type="search" placeholder="Gene symbol, e.g. OSM" spellcheck="false" autocapitalize="characters" aria-autocomplete="list" aria-controls="suggest">
+      <ul id="suggest" class="suggest" role="listbox" hidden></ul>
+    </form>
+    <button class="theme" id="theme" type="button" aria-label="Switch colour theme" title="Switch colour theme">◐</button>
+  </div>
+  <nav class="wrap nav" aria-label="Sections">
+    <a href="#/list">Gene list</a>
+    <a href="#/signatures">Signatures</a>
+    <a href="#/genome">Genome-wide</a>
+    <a href="#/cohorts">Cohorts</a>
+    <a href="#/overlap">Cohort overlap</a>
+    <a href="#/data">Data</a>
+    <a href="#/about">Methods</a>
+  </nav>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+  <noscript><p>This atlas runs in the browser and needs JavaScript. All of its data can also be downloaded as tables from the <code>data/</code> folder of its repository.</p></noscript>
+  <p class="loading">Loading…</p>
+</main>
+<footer class="wrap foot">
+  <p id="foot-version"></p>
+  <p>No cookies, no analytics, no accounts: every file this page loads comes from the site itself. Associations are descriptive; nothing here is a treatment recommendation.</p>
+</footer>
+</body>
+</html>

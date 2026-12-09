@@ -1,0 +1,10 @@
+component	version
+R	4.6.1
+logistf	1.26.1
+metafor	5.0.1
+data.table	1.18.4
+AnnotationDbi	1.74.0
+org.Hs.eg.db	3.23.1
+python-pandas	3.1.2
+python-numpy	2.5.5
+python-pyarrow	26.0.1

@@ -1,0 +1,11 @@
+key	pmid	doi_given	doi_registry	status	source	first_author	year	title	journal
+West2017	28368383		10.1038/nm.4307	PASS	PubMed	West NR	2017	Oncostatin M drives intestinal inflammation and predicts response to tumor necrosis factor-neutralizing therapy in patients with inflammatory bowel disease.	Nat Med
+Martin2019	31474370		10.1016/j.cell.2019.08.008	PASS	PubMed	Martin JC	2019	Single-Cell Analysis of Crohn's Disease Lesions Identifies a Pathogenic Cellular Module Associated with Resistance to Anti-TNF Therapy.	Cell
+Friedrich2021	34675383		10.1038/s41591-021-01520-5	PASS	PubMed	Friedrich M	2021	IL-1-driven stromal-neutrophil interactions define a subset of patients with inflammatory bowel disease that does not respond to therapies.	Nat Med
+Argmann2023	36109152		10.1136/gutjnl-2021-326451	PASS	PubMed	Argmann C	2023	Biopsy and blood-based molecular biomarker of inflammation in IBD.	Gut
+Pavlidis2022CR	36170836		10.1016/j.celrep.2022.111439	PASS	PubMed	Pavlidis P	2022	Cytokine responsive networks in human colonic epithelial organoids unveil a molecular classification of inflammatory bowel disease.	Cell Rep
+Pavlidis2022NC	36192482		10.1038/s41467-022-33331-8	PASS	PubMed	Pavlidis P	2022	Interleukin-22 regulates neutrophil recruitment in ulcerative colitis and is associated with resistance to ustekinumab therapy.	Nat Commun
+Shi2021	33872704		10.1016/j.ygeno.2021.04.011	PASS	PubMed	Shi Y	2021	MIN score predicts primary response to infliximab/adalimumab and vedolizumab therapy in patients with inflammatory bowel diseases.	Genomics
+Oesinghaus2025	41446101		10.64898/2025.12.12.693897	PASS	PubMed	Oesinghaus L	2025	A single-cell cytokine dictionary of human peripheral blood.	bioRxiv
+Capeling2026	41513700		10.1038/s41467-025-68247-6	PASS	PubMed	Capeling MM	2026	Dictionary of human intestinal organoid responses to secreted niche factors at single cell resolution.	Nat Commun
+JiangCytoSig2021	34594031		10.1038/s41592-021-01274-5	PASS	PubMed	Jiang P	2021	Systematic investigation of cytokine signaling activity at the tissue and single-cell levels.	Nat Methods
