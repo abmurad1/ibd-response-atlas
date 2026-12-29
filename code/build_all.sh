@@ -19,6 +19,7 @@ Rscript code/03_associations.R 2>&1 | tee work/logs/03_associations.log
 Rscript code/04_check_against_paper.R
 $PY code/10_resource_analyses.py
 Rscript code/10b_permutation_null.R 2>&1 | tee work/logs/10b_permutation.log   # caches per seed in work/
+$PY code/11_unifi_subset.py   # the UNIFI note shown on the site and in the README
 $PY code/05_package_data.py   # after 10b, whose provenance file belongs to the data layer
 $PY code/06_site_data.py
 # downloads served by the app: a copy of the data layer inside the site (not committed; the Pages

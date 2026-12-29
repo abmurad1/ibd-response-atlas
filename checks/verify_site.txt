@@ -5,7 +5,8 @@ PASS  correlations with the inflammation score equal the data layer: 137344 valu
 PASS  genome-wide files equal the data layer: 28 files, 0 values differ
 PASS  signature rows equal the data layer at full precision: 42 signatures
 PASS  views.json equals views.tsv
-PASS  resource.json equals results/resource/*.tsv: 9 tables
+PASS  resource.json equals results/resource/*.tsv: 11 tables
+PASS  UNIFI note: table, site and README equal a fresh computation
 PASS  signature flags (pooled rows: worst component) equal the data layer
 PASS  cohorts.json equals cohorts.tsv
 PASS  identity.json equals identity/*.tsv

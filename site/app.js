@@ -74,6 +74,14 @@ const FLAG_TEXT_POOLED = ['', 'A component cohort fit raised warnings: see its r
 const FLAG_TEXT = ['', 'The fit or its profile-likelihood interval raised warnings (small arm or near-separation): read the interval with caution.',
   'The penalized fit did not meet every convergence criterion.'];
 
+// UNIFI's public data are a subset of the trial whose response rates do not match it (results/resource/unifi_subset.tsv,
+// written by code/11_unifi_subset.py). Rows that rest on its placebo arm carry a dagger; the full note is on the Methods page.
+const subsetView = v => (v.trial === 'UNIFI' && (v.drug === 'placebo' || v.comparator === 'placebo'))
+  || (v.kind === 'pooled' && S.views.some(x => x.pooled_into === v.view_id && subsetView(x)));
+const dagger = v => subsetView(v) ? el('sup', { title: 'Exploratory: rests on the placebo arm of UNIFI, whose public data are a subset of the trial' }, ' †') : '';
+const noteLink = text => el('a', { href: '#/about?to=unifi' }, text);
+const subsetNote = () => el('p', { class: 'small' }, '† Exploratory. These estimates rest on the placebo arm of UNIFI, whose public data are a subset of the trial with response rates that do not match it. ', noteLink('Read the UNIFI note'), '.');
+
 // ---------------------------------------------------------------- forest table
 function scaleFor(rows) {
   const lim = Math.log(20);
@@ -131,7 +139,7 @@ function forest(rows, opts = {}) {
         title: flag ? (pooled ? FLAG_TEXT_POOLED : FLAG_TEXT)[flag] : (v.note || null) });
       const nTxt = v.n ? `${fmtN(v.n)} (${fmtN(v.responders)})` : '';
       tr.append(
-        el('td', { class: 'lab' }, isInter(v) ? `${v.label} (ratio of ORs)` : v.label),
+        el('td', { class: 'lab' }, isInter(v) ? `${v.label} (ratio of ORs)` : v.label, dagger(v)),
         el('td', { class: 'num' }, nTxt),
         el('td', { class: 'plot' }, rowSvg(r, sc, pooled)),
         el('td', { class: 'num' }, r ? fmtOR(r[0]) : '–'),
@@ -164,12 +172,13 @@ function rowsCsv(label, rec, adjName) {
     const r = rec[i];
     return [label, adjName, v.view_id, v.label, estimandOf(v), v.n, v.responders, r?.[0], r?.[1], r?.[2],
       r?.[0] == null ? '' : Math.exp(r[0]).toFixed(4), r?.[1] == null ? '' : Math.exp(r[1]).toFixed(4),
-      r?.[2] == null ? '' : Math.exp(r[2]).toFixed(4), r?.[3], r?.[4], r?.[5]];
+      r?.[2] == null ? '' : Math.exp(r[2]).toFixed(4), r?.[3], r?.[4], r?.[5],
+      subsetView(v) ? 'exploratory: rests on the placebo arm of UNIFI, a subset of the trial (see Methods)' : ''];
   });
 }
 const estimandOf = v => isInter(v) ? `${v.kind === 'pooled' ? 'pooled ' : ''}ratio of odds ratios per SD (drug / placebo)`
   : `${v.kind === 'pooled' ? 'pooled ' : ''}odds ratio per SD`;
-const CSV_HEAD = ['marker', 'adjust', 'view_id', 'view', 'estimand', 'n', 'responders', 'log_or', 'log_ci_lo', 'log_ci_hi', 'or', 'ci_lo', 'ci_hi', 'p', 'q', 'flag'];
+const CSV_HEAD = ['marker', 'adjust', 'view_id', 'view', 'estimand', 'n', 'responders', 'log_or', 'log_ci_lo', 'log_ci_hi', 'or', 'ci_lo', 'ci_hi', 'p', 'q', 'flag', 'caveat'];
 
 // ---------------------------------------------------------------- gene look-up
 function findGene(sym) {
@@ -230,6 +239,7 @@ async function genePage(raw) {
     body,
     el('p', { class: 'small muted' }, 'Squares: per-cohort Firth logistic regression, profile-likelihood 95% interval. Diamonds: fixed-effect pooled estimate (Wald interval). ',
       'Faded rows reuse patients of another row and are never pooled. ⚠ marks a fit whose interval raised warnings. q: ', fdrNote, '.'),
+    subsetNote(),
     el('h2', {}, 'Correlation with the inflammation score'),
     el('p', { class: 'small muted' }, 'Pearson r across week-0 biopsies within each cohort (all arms). A strong correlation means that much of the gene\'s unadjusted association can be shared with the inflammation score.'),
     el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, el('tr', {}, el('th', {}, 'Cohort (series)'), el('th', { class: 'num' }, 'r'))), el('tbody', {}, std))),
@@ -292,7 +302,7 @@ async function listPage() {
     tb.append(tr);
     csv.push(...rowsCsv(r.symbol, rows, adj === 'a' ? 'infl' : 'none'));
   });
-  const thead = el('thead', {}, el('tr', {}, el('th', {}, 'Gene'), cols.map(([, i]) => el('th', { class: 'v', title: estimandOf(S.views[i]) }, S.views[i].label + (isInter(S.views[i]) ? ' (ratio of ORs)' : '')))));
+  const thead = el('thead', {}, el('tr', {}, el('th', {}, 'Gene'), cols.map(([, i]) => el('th', { class: 'v', title: estimandOf(S.views[i]) }, S.views[i].label + (isInter(S.views[i]) ? ' (ratio of ORs)' : ''), dagger(S.views[i])))));
   const missing = res.filter(r => !r.symbol);
   put(out, 
     el('div', { class: 'legend' }, el('span', {}, el('span', { class: 'sw', 'data-c': '-1' }), 'OR below 1'), el('span', {}, el('span', { class: 'sw', 'data-c': '1' }), 'OR above 1'),
@@ -300,6 +310,7 @@ async function listPage() {
     el('div', { class: 'scroll' }, el('table', { class: 'heat' }, thead, tb)),
     el('div', { class: 'toolbar' }, el('button', { class: 'btn', type: 'button', onclick: () => csvDownload(`gene_list_${adj === 'a' ? 'adjusted' : 'unadjusted'}.csv`, CSV_HEAD, csv) }, 'Download all rows (CSV)'),
       el('span', { class: 'muted small' }, `${found.length} of ${res.length} symbols found`)),
+    subsetNote(),
     missing.length ? el('p', { class: 'small' }, 'Not found: ', missing.map((r, k) => [k ? ', ' : '', r.ambiguous ? `${r.input} (alias of ${r.ambiguous.join('/')})` : r.input])) : '',
     el('h2', {}, 'Forest plots by cohort and drug class'),
     el('p', { class: 'small muted' }, `${adj === 'a' ? 'Adjusted for the inflammation score' : 'Unadjusted'}; one plot per gene${found.length > LIST_PLOTS ? `, the first ${LIST_PLOTS} of the list` : ''}. Open a gene for its correlation with inflammation and a CSV of its rows.`),
@@ -324,11 +335,11 @@ async function sigList() {
         el('td', { class: 'num' }, s.genes_in_universe || ''), el('td', { class: 'num' }, c(r[i0])), el('td', { class: 'num' }, c(r[i1])), el('td', { class: 'num' }, c(r[i2])));
     });
     return [el('h2', {}, title), el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, el('tr', {}, el('th', {}, 'Signature'), el('th', { class: 'num' }, 'Genes'),
-      el('th', { class: 'num' }, 'Anti-TNF pooled OR'), el('th', { class: 'num' }, 'Anti-TNF vs placebo'), el('th', { class: 'num' }, 'Ustekinumab vs placebo'))), el('tbody', {}, rows)))];
+      el('th', { class: 'num' }, 'Anti-TNF pooled OR'), el('th', { class: 'num' }, 'Anti-TNF vs placebo'), el('th', { class: 'num' }, 'Ustekinumab vs placebo', dagger(S.views[i2])))), el('tbody', {}, rows)))];
   });
   put(main(), el('h1', {}, 'Signatures'),
     el('p', { class: 'lede' }, 'The study\'s inflammation score, published baseline markers and cytokine-programme activities, each scored on every week-0 biopsy with the procedure of its source and standardized within cohort. Odds ratios per SD, adjusted for the inflammation score unless marked.'),
-    blocks);
+    subsetNote(), blocks);
   document.title = 'Signatures · IBD Response Atlas';
 }
 async function sigPage(id) {
@@ -350,7 +361,7 @@ async function sigPage(id) {
     el('div', { class: 'toolbar' }, adjToggle(adj, k => location.replace(`#/signature/${s.signature_id}${k === 'u' ? '?adj=u' : ''}`), !!s.a, !!s.u),
       el('button', { class: 'btn', type: 'button', onclick: () => csvDownload(`${s.signature_id}_${adj === 'a' ? 'adjusted' : 'unadjusted'}.csv`, CSV_HEAD, rowsCsv(s.signature_id, s[adj], adj === 'a' ? 'infl' : 'none')) }, 'Download rows (CSV)')),
     forest(s[adj], { qTitle: 'Benjamini–Hochberg q over the signatures, within view and adjustment' }),
-    el('p', { class: 'small muted' }, 'Per SD of the score; same models as for genes. q is computed over the signatures, not the genes.'));
+    el('p', { class: 'small muted' }, 'Per SD of the score; same models as for genes. q is computed over the signatures, not the genes.'), subsetNote());
   document.title = `${s.label} · IBD Response Atlas`;
 }
 
@@ -364,7 +375,7 @@ async function genomePage() {
   const d = await getJSON(dpath(`genome/${adj}__${vid}.json`));
   const f = S.meta.fdr.find(x => x.view_id === vid && x.adjust === adj);
   const sel = el('select', { 'aria-label': 'View', onchange: e => location.replace(`#/genome?view=${e.target.value}&adj=${adj}`) },
-    prim.map(x => el('option', { value: x.view_id, selected: x.view_id === vid }, x.label)));
+    prim.map(x => el('option', { value: x.view_id, selected: x.view_id === vid }, x.label + (subsetView(x) ? ' †' : ''))));
   const genes = S.genes.genes;
   const order = d.rows.map((r, i) => i).filter(i => d.rows[i][3] != null).sort((a, b) => d.rows[a][3] - d.rows[b][3]);
   const top = order.slice(0, 50).map(i => {
@@ -383,7 +394,7 @@ async function genomePage() {
       el('div', { class: 'card' }, el('div', { class: 'v' }, fmtN(f.q10)), el('div', { class: 'k' }, 'q < 0.10')),
       el('div', { class: 'card' }, el('div', { class: 'v' }, fmtP(f.min_q)), el('div', { class: 'k' }, 'smallest q'))),
     el('p', { class: 'small muted' }, `${v.label}${v.n ? `: ${fmtN(v.n)} patients, ${fmtN(v.responders)} responders` : ''}. ${isInter(v) ? 'x axis: log ratio of odds ratios (drug vs placebo).' : 'x axis: log odds ratio per SD.'} Highlighted: q < 0.05.`),
-    canvas, el('h2', {}, 'Smallest p values'),
+    subsetView(v) ? subsetNote() : '', canvas, el('h2', {}, 'Smallest p values'),
     el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, el('tr', {}, el('th', {}, 'Gene'), el('th', { class: 'num' }, 'OR'), el('th', { class: 'num' }, '95% CI'), el('th', { class: 'num' }, 'p'), el('th', { class: 'num' }, 'q'))), el('tbody', {}, top))));
   drawVolcano(canvas, d.rows, genes, adj, isInter(v));
   document.title = 'Genome-wide · IBD Response Atlas';
@@ -435,7 +446,7 @@ function drawVolcano(canvas, rows, genes, adj, inter) {
 async function cohortsPage() {
   const c = await getJSON(dpath('cohorts.json'));
   const vrows = S.views.filter(v => v.kind !== 'pooled').map(v => el('tr', { class: v.role !== 'primary' ? 'dim' : null },
-    el('td', { class: 'lab' }, v.label), el('td', {}, v.series), el('td', {}, v.platform), el('td', {}, v.endpoint), el('td', { class: 'small' }, v.label_field),
+    el('td', { class: 'lab' }, v.label, dagger(v)), el('td', {}, v.series), el('td', {}, v.platform), el('td', {}, v.endpoint), el('td', { class: 'small' }, v.label_field),
     el('td', { class: 'num' }, fmtN(v.n)), el('td', { class: 'num' }, fmtN(v.responders)), el('td', {}, v.role.replace(/_/g, ' '))));
   const srows = c.cohorts.map(s => el('tr', {}, el('td', {}, el('a', { href: `https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=${s.series}`, rel: 'noopener noreferrer' }, s.series)),
     el('td', {}, s.platform), el('td', { class: 'num' }, fmtN(s.arrays_in_series)), el('td', {}, s.trial), el('td', {}, s.role), el('td', { class: 'small' }, s.note)));
@@ -443,6 +454,7 @@ async function cohortsPage() {
     el('p', { class: 'lede' }, 'One week-0 biopsy per patient. Every response label is read from the GEO record named in the table; where GEO carries no label, the patient is excluded. Alternative end points are kept as separate views and never merged with the primary label.'),
     el('h2', {}, 'Analysis views'),
     el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, el('tr', {}, ['View', 'Series', 'Platform', 'End point', 'Label read from', 'n', 'Responders', 'Role'].map(h => el('th', {}, h)))), el('tbody', {}, vrows))),
+    subsetNote(),
     el('h2', {}, 'GEO series'),
     el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, el('tr', {}, ['Series', 'Platform', 'Arrays', 'Trial', 'Role', 'Note'].map(h => el('th', {}, h)))), el('tbody', {}, srows))),
     el('p', { class: 'small' }, 'Per-patient labels, label fields and identity flags: ', el('a', { href: `downloads/${S.version}/samples.tsv` }, 'samples.tsv'), '.'));
@@ -538,6 +550,7 @@ async function dataPage() {
     el('p', { class: 'lede' }, `Atlas data layer ${S.version}: tab-separated files with Parquet twins, every column documented in DATA_DICTIONARY.md. The genome-wide patient-level expression matrix is not redistributed (gene summaries are per cohort, arm and response group); per-patient labels, identity flags and derived scores, including the single-gene OSM score, are included, all derived from public GEO records.`),
     el('p', {}, 'Rebuild from the companion study\'s outputs with ', el('code', {}, 'code/build_all.sh'), ' in the atlas repository; ', el('code', {}, 'checks/check_against_paper.txt'),
       ' records that the atlas reproduces the study\'s frozen result tables. Inputs: ', S.meta.pinned_inputs, ' files of the study, pinned by SHA-256; tracked files as at study commit ', el('code', {}, S.meta.study_commit.slice(0, 12)), '.'),
+    el('p', {}, 'The files do not mark the rows that rest on the placebo arm of UNIFI, whose public data are a subset of the trial. ', noteLink('Read the UNIFI note'), ' before using them.'),
     el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, el('tr', {}, ['File', 'Rows', 'Size', 'SHA-256'].map(h => el('th', {}, h)))), el('tbody', {}, rows))));
   document.title = 'Data · IBD Response Atlas';
 }
@@ -615,9 +628,12 @@ async function aboutPage() {
     el('ul', { class: 'plain' },
       el('li', {}, 'Associations are descriptive and exploratory. Nothing here shows that a gene causes or predicts response in a new patient, and nothing is a treatment recommendation.'),
       el('li', {}, 'The study\'s prespecified marker (TNF-program dominance) was not associated with anti-TNF response beyond inflammation; see its signature page.'),
-      el('li', {}, 'Arms are small except UNIFI. Placebo arms of ACT1 and PURSUIT have few responders; their intervals are wide, and interaction estimates have low power.'),
+      el('li', {}, 'Arms are small except UNIFI, whose public data are a subset of the trial (', noteLink('note'), '). Placebo arms of ACT1 and PURSUIT have few responders; their intervals are wide, and interaction estimates have low power.'),
       el('li', {}, 'End points differ by trial (clinical response, clinical remission, endoscopic or histologic healing), and so do the timing of the end point and the platform.'),
       el('li', {}, 'Rows marked ⚠ come from fits whose interval raised warnings, mostly in the small Crohn\'s colon view, where the inflammation score nearly separates responders from non-responders. Very wide intervals there mean the same.')),
+    el('h2', { id: 'unifi' }, 'UNIFI is a subset of the trial'),
+    res.unifi_note.map(n => el('div', { class: 'note' }, el('p', {}, n.text),
+      el('p', { class: 'small' }, 'Sources: ', el('a', { href: `https://clinicaltrials.gov/study/${n.registry}?tab=results`, rel: 'noopener noreferrer' }, n.registry), `; ${n.reference}, `, doiLink(n.reference_doi), `. Note added ${n.added}.`))),
     el('h2', {}, 'What the estimates can show'),
     reliability(res, sm),
     el('h2', {}, 'Privacy and hosting'),
@@ -656,13 +672,13 @@ async function home() {
       ' — or paste a ', el('a', { href: '#/list' }, 'gene list'), ', browse ', el('a', { href: '#/signatures' }, 'signatures'), ', or rank the ', el('a', { href: '#/genome' }, 'whole genome'), '.'),
     el('div', { class: 'note' }, el('p', {}, el('b', {}, 'Read the inflammation axis first. '),
       `The point estimate for the inflammation score was below 1 in ${lower} of ${arms.length} arms, placebo arms included, and its 95% interval excluded 1 in ${ciEx} (pooled odds ratio per SD: anti-TNF ${orci(inf?.u?.[i])}, placebo ${orci(inf?.u?.[vi('POOL_PBO')])}; `,
-      el('a', { href: '#/signature/infl' }, 'details'), '). Genes correlated with inflammation can share this association, so each gene page shows the unadjusted and adjusted estimates and the interaction with placebo.'),
+      el('a', { href: '#/signature/infl' }, 'details'), '). The placebo estimate draws on UNIFI, whose public data are a subset of the trial, so it is exploratory (', noteLink('note'), '). Genes correlated with inflammation can share this association, so each gene page shows the unadjusted and adjusted estimates and the interaction with placebo.'),
       r ? el('p', {}, 'The companion study\'s prespecified marker, TNF-program dominance, gave a pooled anti-TNF odds ratio of ', el('b', {}, `${fmtOR(r[0])} (${fmtCI(r[1], r[2])})`), ' per SD beyond inflammation: ',
         el('a', { href: '#/signature/D_TNF' }, 'not associated'), '.') : '',
       el('p', { class: 'small' }, 'Companion study: ', studyCitation())),
     el('h2', {}, 'What makes it different'),
     el('ul', { class: 'plain' },
-      el('li', {}, 'Placebo arms of three randomized trials, so each gene\'s association can be compared with placebo (a treatment-by-marker interaction), not only within the treated arm.'),
+      el('li', {}, 'Placebo arms of three randomized trials (for UNIFI, a subset of its patients: ', noteLink('note'), '), so each gene\'s association can be compared with placebo (a treatment-by-marker interaction), not only within the treated arm.'),
       el('li', {}, 'Every estimate adjusted for a molecular inflammation score, with the unadjusted estimate one click away.'),
       el('li', {}, el('a', { href: '#/overlap' }, 'Cohort-independence flags'), ': byte-identical arrays, duplicated profiles, and the same patients re-profiled on another platform.'),
       el('li', {}, 'Every response label traced to the GEO field it came from (', el('a', { href: '#/cohorts' }, 'Cohorts'), ').')));
@@ -720,7 +736,8 @@ async function route() {
     if (!r) { put(main(), el('h1', {}, 'Not found'), el('p', {}, el('a', { href: '#/' }, 'Home'))); return; }
     const m = h.match(r[0]);
     await r[1](...m.slice(1));
-    window.scrollTo(0, 0);
+    const target = query().get('to') && document.getElementById(query().get('to'));
+    if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
   } catch (err) {
     put(main(), el('div', { class: 'error' }, el('p', {}, 'This page could not be loaded: ', String(err.message || err)),
       el('p', { class: 'small' }, 'If you opened index.html directly from disk, serve the folder instead, for example: python -m http.server -d site')));

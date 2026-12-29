@@ -59,6 +59,9 @@ p { margin: 6px 0 10px; }
 .card { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; background: var(--surface); }
 .card .v { font-size: 22px; font-weight: 700; }
 .card .k { color: var(--muted); font-size: 13px; }
+h2[id] { scroll-margin-top: 120px; }  /* keep a linked heading clear of the fixed header */
+@media (max-width: 640px) { h2[id] { scroll-margin-top: 170px; } }
+sup { line-height: 0; }
 .note { border-left: 3px solid var(--accent); background: var(--surface); padding: 8px 12px; margin: 12px 0; max-width: 860px; }
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 10px 0; }
 .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }

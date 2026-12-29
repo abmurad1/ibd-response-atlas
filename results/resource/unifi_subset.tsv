@@ -1,0 +1,5 @@
+outcome	arm	trial_responders	trial_patients	trial_percent	deposit_responders	deposit_patients	deposit_percent
+remission	placebo	17	319	5.3	14	186	7.5
+remission	ustekinumab	100	642	15.6	49	364	13.5
+mucosal healing	placebo	28	316	8.9	27	184	14.7
+mucosal healing	ustekinumab	122	631	19.3	56	358	15.6

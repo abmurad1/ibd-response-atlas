@@ -23,3 +23,5 @@ except the permutation runs, which use the study's frozen estimators on permuted
 - `pooled_component_flags.tsv`: pooled rows whose component fits raised warnings or did not converge.
 - `pooled_excluding_unstable.tsv`: for each such pooled row, the inverse-variance pool of the stable
   components only (`est_stable`, `se_stable`, Wald `p_stable`), beside the published pool.
+- `unifi_subset.tsv`: week-8 remission and mucosal healing in UNIFI, as posted for the trial (NCT02407236) and as
+  deposited in GSE206285 (`code/11_unifi_subset.py`). `unifi_note.tsv`: the note the site and the README show about it.

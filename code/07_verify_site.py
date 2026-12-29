@@ -11,6 +11,7 @@ Checks, each against data/<VERSION>/ (the files the atlas publishes):
 Output: checks/verify_site.txt; exits non-zero on any failure.
 Run: .venv/bin/python -I code/07_verify_site.py
 """
+import importlib.util
 import hashlib
 import json
 import math
@@ -122,6 +123,15 @@ rj = J("resource.json")
 rfiles = sorted((ROOT / "results" / "resource").glob("*.tsv"))
 check("resource.json equals results/resource/*.tsv", len(rj) == len(rfiles) and all(
     rj[p.stem] == pd.read_csv(p, sep="\t", dtype=str, keep_default_na=False).to_dict("records") for p in rfiles), f"{len(rfiles)} tables")
+# the UNIFI note: rebuilt from the registry counts and the labels, and the same text in the table and the README
+un = importlib.util.spec_from_file_location("unifi_subset", ROOT / "code" / "11_unifi_subset.py")
+um = importlib.util.module_from_spec(un)
+un.loader.exec_module(um)
+ut, udep = um.subset_table()
+utext = um.note(ut, udep)
+check("UNIFI note: table, site and README equal a fresh computation",
+      ut.astype(str).to_dict("records") == rj["unifi_subset"] and [r["text"] for r in rj["unifi_note"]] == [utext]
+      and um.readme_block(utext) in (ROOT / "README.md").read_text())
 sflag = flags(sa)
 bad_sig_flag = 0
 for rec in sj["signatures"]:

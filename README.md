@@ -4,9 +4,15 @@ A free, static web resource: for every gene of a 17,168-gene universe and 42 pub
 dictionary-derived signatures, the association of week-0 colonic expression with response to
 anti-TNF (infliximab, golimumab), vedolizumab and ustekinumab in ulcerative colitis, per cohort and
 arm, **adjusted for a molecular inflammation score**, with **treatment-by-marker interactions
-against placebo** in three randomized trials, every response label **traced to its GEO field**, and
+against placebo** in three randomized trials (for UNIFI, in a subset of its patients), every response label **traced to its GEO field**, and
 a **cohort-independence audit** of the seven public series (byte hash, expression correlation,
 cross-platform person-stable gene panel).
+
+<!-- note:unifi -->
+**Read this before using UNIFI's placebo or interaction rows.** UNIFI (GSE206285) is a subset: 550 of the trial's 961 randomized patients. Their response rates do not match the full trial. Remission was 13.5% with ustekinumab and 7.5% with placebo in the deposit, against 15.6% and 5.3% in the trial. The gap is clearer for mucosal healing: 15.6% and 14.7%, against 19.3% and 8.9%. The sponsor described the biopsy samples as coming from about the first 60% of patients, with equal representation of prior biologic failure. The pattern also fits a choice related to week-8 healing; that is an inference. The UNIFI placebo and interaction rows, and the pooled placebo row that uses them, are exploratory and describe the deposited patients. They do not estimate the effect of ustekinumab.
+
+Sources: [NCT02407236](https://clinicaltrials.gov/study/NCT02407236?tab=results); Li K, et al. United European Gastroenterol J 2019;7(8 Suppl):316 (abstract P0331), [doi:10.1177/2050640619854671](https://doi.org/10.1177/2050640619854671). Note added 29 December 2026.
+<!-- /note:unifi -->
 
 <!-- release:study -->
 Companion study: Murad AB. Cytokine-program composition and drug-class-specific response to biologic therapy in ulcerative colitis: a prespecified multicohort analysis. Manuscript submitted. Analysis code, frozen plans and results: Zenodo. https://doi.org/10.5281/zenodo.24964172
